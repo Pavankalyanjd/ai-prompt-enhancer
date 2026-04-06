@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">✨</div>
+        <div class="logo-text">
+          <h1>AI Prompt Enhancer</h1>
+          <span class="tagline">Free & Unlimited</span>
+        </div>
+      </div>
+      <span class="badge">FREE</span>
+    </header>
+
+    <div class="supported-sites">
+      <span>Works with</span>
+      <div class="site-icons">
+        <span title="ChatGPT">💬</span>
+        <span title="Claude">🤖</span>
+        <span title="Gemini">✨</span>
+        <span title="Perplexity">🔍</span>
+      </div>
+    </div>
+
+    <div class="main-input">
+      <textarea id="promptInput" placeholder="Type your prompt here..."></textarea>
+    </div>
+
+    <button id="enhanceBtn" class="enhance-btn">
+      <span class="btn-icon">✨</span>
+      <span class="btn-text">Enhance Prompt</span>
+    </button>
+
+    <div class="loading" id="loadingSection" style="display: none;">
+      <div class="spinner"></div>
+      <span>Enhancing with AI...</span>
+    </div>
+
+    <div class="output" id="outputSection" style="display: none;">
+      <div class="output-header">
+        <span>✅ Enhanced</span>
+        <button id="copyBtn" class="action-btn">📋 Copy</button>
+      </div>
+      <div id="enhancedPrompt" class="output-text"></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>⚙️ Settings</h3>
+      
+      <div class="setting-row">
+        <label>Model</label>
+        <select id="modelSelect">
+          <option value="llama-3.1-8b-instant">Groq Llama 3.1 8B</option>
+          <option value="llama-3.3-70b-versatile">Groq Llama 3.3 70B</option>
+          <option value="mixtral-8x7b-32768">Groq Mixtral 8x7B</option>
+          <option value="gpt-4o-mini">OpenAI GPT-4o Mini</option>
+          <option value="gpt-4o">OpenAI GPT-4o</option>
+          <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+          <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>API Key</label>
+        <div class="api-input-wrapper">
+          <input type="password" id="apiKeyInput" placeholder="gsk_..." class="api-input">
+          <button id="toggleVisibility" class="toggle-btn">👁️</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>Base URL</label>
+        <input type="text" id="baseUrlInput" placeholder="https://api.groq.com/openai/v1" class="url-input">
+      </div>
+
+      <button id="saveBtn" class="save-btn">💾 Save Settings</button>
+      <span id="saveStatus" class="save-status"></span>
+    </div>
+
+    <div class="templates-section">
+      <h3>📝 Templates</h3>
+      <div class="template-grid" id="templateGrid"></div>
+    </div>
+
+    <div class="footer">
+      <p>💡 Click <strong>Enhance</strong> button in any AI chat!</p>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
